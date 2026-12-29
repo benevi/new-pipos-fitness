@@ -446,6 +446,8 @@ describe('Ideas recuperadas (e2e, Postgres real)', () => {
     it('pausas: validación, idempotencia, solapes, adherencia sin 0 % falso y today en pausa', async () => {
       const { user } = await userWithPlan(ctx.app); // 3 días
       const t = bearer(user.accessToken);
+      // createdAt lo pone la BD con la fecha real: se fija antes de las semanas simuladas.
+      await ctx.prisma.planVersion.updateMany({ where: { userId: user.id }, data: { createdAt: new Date('2026-11-01T00:00:00.000Z') } });
       await request(server()).patch('/me/profile/schedule').set(t).send({ trainingWeekdays: [1, 3, 5] }).expect(200);
       // Entrena el lunes 2026-11-09.
       ctx.clock.set('2026-11-09T10:00:00.000Z');
