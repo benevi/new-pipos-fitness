@@ -77,7 +77,8 @@ void main() {
     backend.seedInProgress(
       clientId: 'other-device',
       planSessionId: '00000000-0000-4000-8000-000000000099',
-      startedAt: DateTime.utc(2026, 11, 9, 7),
+      // Reciente respecto al reloj real: con más de 12 h se abandona sola y no hay 409.
+      startedAt: DateTime.now().toUtc().subtract(const Duration(hours: 1)),
     );
     harness.setOnline(true);
     await pumpFrames(tester);
